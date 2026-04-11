@@ -8,15 +8,18 @@ const useProductStore = create((set) => ({
   error: null,
 
   fetchProducts: async () => {
-    set({ isLoading: true });
     const response = await API.get('/products');
-    set({ products: response.data, isLoading: false });
+    set({ products: response.data.product, isLoading: false });
   },
 
   fetchProductById: async (id) => {
-    set({ isLoading: true });
+    set({ isLoading: true, error: null });
+  try {
     const response = await API.get(`/products/${id}`);
     set({ product: response.data, isLoading: false });
+  } catch (err) {
+    set({ error: err.message, isLoading: false });
+  }
   }
 }));
 

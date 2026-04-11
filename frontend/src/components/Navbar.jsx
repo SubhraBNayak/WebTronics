@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import useAuthStore from '../store/authStore'
 import useCartStore from '../store/cartStore'
+import DarkModeToggle from './darkmode';
 
 function Navbar() {
   const { user, logout } = useAuthStore();
   const { getItemCount } = useCartStore();
 
   return (
-    <nav className="bg-indigo-600 text-white shadow-lg">
+    <nav className="bg-indigo-600 text-white shadow-lg dark:bg-indigo-800">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="text-2xl font-bold">
@@ -27,7 +28,7 @@ function Navbar() {
                 </span>
               )}
             </Link>
-
+            <DarkModeToggle />
             {user ? (
               <div className="flex items-center space-x-4">
                 <Link to="/orders" className="hover:text-indigo-200 text-lg">

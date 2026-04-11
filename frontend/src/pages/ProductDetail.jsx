@@ -12,13 +12,13 @@ function ProductDetail() {
   useEffect(() => {
     fetchProductById(id);
   }, [id]);
-
+  
   const handleAddToCart = () => {
     addToCart(product);
     navigate('/cart');
   };
 
-  if (isLoading) {
+  if (isLoading || !product) {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
@@ -27,7 +27,7 @@ function ProductDetail() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 h-screen dark:bg-black">
       <div className="grid grid-cols-2 gap-12">
         <div>
           <img
@@ -37,12 +37,12 @@ function ProductDetail() {
           />
         </div>
         <div>
-          <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
+          <h1 className="text-3xl font-bold mb-4 dark:text-white">{product.name}</h1>
           <div className="flex items-center mb-4">
             <span className="text-yellow-400 text-xl">★</span>
-            <span className="text-gray-600 ml-2">{product.rating} ({product.numReviews} reviews)</span>
+            <span className="text-gray-600 ml-2 dark:text-gray-300">{product.rating} ({product.numReviews} reviews)</span>
           </div>
-          <p className="text-gray-600 mb-6">{product.description}</p>
+          <p className="text-gray-600 mb-6 dark:text-gray-300">{product.description}</p>
           <p className="text-3xl font-bold text-indigo-600 mb-6">${product.price}</p>
           <p className="text-gray-500 mb-6">
             {product.stock > 0 ? (

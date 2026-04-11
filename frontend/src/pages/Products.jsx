@@ -3,48 +3,73 @@ import useProductStore from '../store/productStore'
 import ProductCard from '../components/ProductCard'
 
 function Products() {
-  const { products, isLoading, fetchProducts } = useProductStore();
-  const [searchTerm, setSearchTerm] = useState('');
+  const { products, isLoading, fetchProducts } = useProductStore()
+  const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts, products]);
+    fetchProducts()
+  }, [])
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const productList = Array.isArray(products)
+    ? products
+    : Array.isArray(products?.products)
+    ? products.products
+    : []
+
+  const filteredProducts = productList.filter(product =>
+    product?.name?.toLowerCase().includes(searchTerm.toLowerCase())
+  )
 
   if (isLoading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin h-10 w-10 border-4 border-indigo-500 border-t-transparent rounded-full"></div>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Our Products</h1>
+    <div className="min-h-screen bg-gray-50 dark:bg-black">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-      <div className="mb-8">
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+
+          <h1 className="text-2xl sm:text-3xl font-bold dark:text-white">
+            Products
+          </h1>
+
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full sm:w-72 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-900 dark:border-gray-700 dark:text-white"
+          />
+        </div>
+
+        {/* Empty state */}
+        {filteredProducts.length === 0 ? (
+          <p className="text-gray-500 dark:text-gray-400 text-center mt-10">
+            No products found
+          </p>
+        ) : (
+          <div className="
+            grid 
+            grid-cols-1 
+            sm:grid-cols-2 
+            md:grid-cols-3 
+            lg:grid-cols-4 
+            xl:grid-cols-5 
+            gap-4 sm:gap-6
+          ">
+            {filteredProducts.map(product => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+        )}
+
       </div>
-
-      <div className="grid grid-cols-4 gap-6">
-        {filteredProducts.map(product => (
-          <ProductCard key={product._id} product={product} />
-        ))}
-      </div>
-
-      {filteredProducts.length === 0 && (
-        <p className="text-center text-gray-500 mt-8">No products found</p>
-      )}
     </div>
   )
 }

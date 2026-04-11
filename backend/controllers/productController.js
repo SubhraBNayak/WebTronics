@@ -1,7 +1,8 @@
 const Product = require('../models/Product');
 
 const getProducts = async (req, res) => {
-  const products = await Product.find({});
+  console.log("request reaching backend!")
+  const products = await Product.find();
   res.json({ product: products });
 };
 

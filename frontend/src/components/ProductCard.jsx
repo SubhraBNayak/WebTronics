@@ -1,43 +1,50 @@
-import { Link } from 'react-router-dom'
 import useCartStore from '../store/cartStore'
+import {Link} from 'react-router-dom'
 
 function ProductCard({ product }) {
-  const { addToCart } = useCartStore();
-
-  const handleAddToCart = (e) => {
-    e.preventDefault();
-    addToCart(product);
-  };
+  const { addToCart } = useCartStore()
+  if (!product) return null
 
   return (
-    <Link to={`/product/${product._id}`} className="block">
-      <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
-        <div className="h-48 overflow-hidden">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="p-4">
-          <h3 className="text-lg font-semibold text-gray-800 truncate">{product.name}</h3>
-          <p className="text-gray-600 text-sm mt-1 h-12 overflow-hidden">{product.description}</p>
-          <div className="flex items-center justify-between mt-4">
-            <span className="text-xl font-bold text-indigo-600">${product.price}</span>
-            <div className="flex items-center">
-              <span className="text-yellow-400">★</span>
-              <span className="text-gray-600 ml-1">{product.rating}</span>
-            </div>
+    <div className='border-4 rounded-2xl border-gray-300 p-3 dark:bg-gray-600'>
+
+    <Link to = {`/product/${product._id}`}>
+    <div className="bg-white shadow rounded-lg overflow-hidden">
+      <img
+        src={product.image}
+        alt={product.name}
+        className="w-full h-48 object-cover"
+        />
+
+      <div className="p-4">
+        <h2 className="font-semibold text-lg">{product.name}</h2>
+
+        <p className="text-sm text-gray-600 mt-1">
+          {product.description}
+        </p>
+
+        <div className="flex justify-between items-center mt-3">
+          <span className="text-blue-600 font-bold">
+            ${product.price}
+          </span>
+
+          <div className="text-sm text-gray-500">
+            {product.rating}
           </div>
-          <button
-            onClick={handleAddToCart}
-            className="mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors"
-          >
-            Add to Cart
-          </button>
         </div>
       </div>
-    </Link>
+    </div>
+  </Link>
+  <div className=''>
+  <button
+          onClick={() => addToCart(product)}
+          className="mt-4 w-full bg-indigo-600 text-white py-2 rounded"
+        >
+          Add to Cart
+  </button>
+  
+  </div>
+  </div>
   )
 }
 
